@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+/* 🌌 Base Layout */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0b2d3a, #020b13);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    text-align: center;
+}
+
+/* ❄ Snow */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    opacity: 0.9;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(120vh); }
+}
+
+/* ⭐ Star */
+.star {
+    font-size: clamp(28px, 6vw, 48px);
+    color: gold;
+    animation: glow 1.5s infinite alternate;
+    margin-bottom: -1vh;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 6px gold; }
+    to { text-shadow: 0 0 25px gold; }
+}
+
+/* 🎄 Tree (Responsive) */
+.tree {
+    position: relative;
+    width: clamp(180px, 60vw, 280px);
+    height: clamp(240px, 75vw, 360px);
+}
+
+/* Tree Layers */
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: clamp(90px, 28vw, 140px) solid transparent;
+    border-right: clamp(90px, 28vw, 140px) solid transparent;
+    border-bottom: clamp(120px, 35vw, 170px) solid #0f8a5f;
+}
+
+.layer:nth-child(1) { top: 0; }
+.layer:nth-child(2) {
+    top: 18%;
+    border-bottom-color: #14a36e;
+}
+.layer:nth-child(3) {
+    top: 36%;
+    border-bottom-color: #18c084;
+}
+
+/* 🌲 Trunk */
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(30px, 8vw, 45px);
+    height: clamp(50px, 12vw, 70px);
+    background: #6b3e26;
+    border-radius: 6px;
+}
+
+/* 💡 Lights */
+.light {
+    position: absolute;
+    width: clamp(6px, 2vw, 10px);
+    height: clamp(6px, 2vw, 10px);
+    border-radius: 50%;
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* 💬 Message */
+.message {
+    margin-top: 3vh;
+    font-size: clamp(18px, 4.5vw, 28px);
+    line-height: 1.5;
+    animation: fadeIn 3s ease forwards;
+    padding: 0 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="star">⭐</div>
+
+<div class="tree" id="tree">
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="trunk"></div>
+</div>
+
+<div class="message" id="wish"></div>
+
+<script>
+// 🎄 Message
+const friendName = "My Dear Friend";
+document.getElementById("wish").innerHTML = `
+🎄 Merry Christmas ${friendName}! 🎅<br>
+May your life sparkle with joy, peace & love ✨
+wish you all the best in your life✨
+`;
+
+// ❄ Snow (responsive density)
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.fontSize = Math.random() * 12 + 10 + "px";
+    snow.style.animationDuration = Math.random() * 5 + 3 + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(), 8000);
+}
+
+setInterval(createSnow, window.innerWidth < 600 ? 300 : 180);
+
+// 💡 Lights
+const tree = document.getElementById("tree");
+const colors = ["red", "gold", "cyan", "pink", "lime"];
+
+const lightCount = window.innerWidth < 600 ? 20 : 30;
+
+for (let i = 0; i < lightCount; i++) {
+    const light = document.createElement("div");
+    light.className = "light";
+    light.style.background = colors[Math.floor(Math.random() * colors.length)];
+    light.style.left = Math.random() * 85 + "%";
+    light.style.top = Math.random() * 60 + "%";
+    light.style.animationDuration = Math.random() * 1.5 + 0.5 + "s";
+    tree.appendChild(light);
+}
+</script>
+
+</body>
+</html>
